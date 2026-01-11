@@ -67,12 +67,12 @@ export function Gallery({
       </div>
 
       {images.length > 1 ? (
-        <ul className="my-12 flex items-center flex-wrap justify-center gap-2 overflow-auto py-1 lg:mb-0">
+        <ul className="my-6 flex items-center justify-center gap-3 overflow-auto py-1 lg:mb-0">
           {images.map((image, index) => {
             const isActive = index === imageIndex;
 
             return (
-              <li key={image.src} className="h-20 w-20">
+              <li key={image.src} className="h-16 w-16">
                 <button
                   formAction={() => updateImage(index.toString())}
                   aria-label="Select product image"
@@ -81,8 +81,8 @@ export function Gallery({
                   <GridTileImage
                     alt={image.altText}
                     src={image.src}
-                    width={80}
-                    height={80}
+                    width={64}
+                    height={64}
                     active={isActive}
                   />
                 </button>
