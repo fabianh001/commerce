@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme T-Shirt - Product Page Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        }
+        .color-swatch {
+            position: relative;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 3px solid transparent;
+        }
+        .color-swatch.active {
+            box-shadow: 0 0 0 2px #2563eb;
+        }
+        .color-swatch:hover:not(.active) {
+            transform: scale(1.05);
+            opacity: 0.8;
+        }
+        .size-button {
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            font-weight: 500;
+        }
+        .size-button.active {
+            border-color: #000;
+            outline: 2px solid #2563eb;
+            outline-offset: 1px;
+        }
+        .size-button:hover {
+            border-color: #9ca3af;
+        }
+        .thumbnail {
+            width: 64px;
+            height: 64px;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .thumbnail.active {
+            border-color: #2563eb;
+            border-width: 2px;
+        }
+        .thumbnail:hover {
+            border-color: #2563eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                        <span class="text-xl font-bold">ACME STORE</span>
+                    </div>
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="#" class="text-gray-600 hover:text-gray-900">All</a>
+                        <a href="#" class="text-gray-600 hover:text-gray-900">Shirts</a>
+                        <a href="#" class="text-gray-600 hover:text-gray-900">Stickers</a>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search for products..." class="w-96 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2">
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <button class="p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg border border-gray-200 p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Product Image Section -->
+                <div>
+                    <div class="aspect-square bg-white rounded-lg overflow-hidden mb-6">
+                        <img id="mainImage" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=800&fit=crop" alt="Acme T-Shirt" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Thumbnails -->
+                    <div class="flex justify-center gap-3">
+                        <div class="thumbnail active" onclick="changeImage('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=800&fit=crop', this)">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&h=100&fit=crop" alt="Black" class="w-full h-full object-cover">
+                        </div>
+                        <div class="thumbnail" onclick="changeImage('https://images.unsplash.com/photo-1562157873-818bc0726f68?w=800&h=800&fit=crop', this)">
+                            <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&h=100&fit=crop" alt="Blue" class="w-full h-full object-cover">
+                        </div>
+                        <div class="thumbnail" onclick="changeImage('https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&h=800&fit=crop', this)">
+                            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=100&h=100&fit=crop" alt="Gray" class="w-full h-full object-cover">
+                        </div>
+                        <div class="thumbnail" onclick="changeImage('https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&h=800&fit=crop', this)">
+                            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop" alt="Magenta" class="w-full h-full object-cover">
+                        </div>
+                        <div class="thumbnail" onclick="changeImage('https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=800&h=800&fit=crop', this)">
+                            <img src="https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=100&h=100&fit=crop" alt="White" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Details Section -->
+                <div>
+                    <h1 class="text-4xl font-bold mb-3">Acme T-Shirt</h1>
+                    <div class="inline-block bg-blue-600 text-white px-4 py-2 rounded-full text-base font-medium mb-6">
+                        $20.00 USD
+                    </div>
+
+                    <!-- Color Selector -->
+                    <div class="mb-8">
+                        <label class="block text-sm uppercase tracking-wide mb-4">COLOR</label>
+                        <div class="flex gap-3">
+                            <div class="color-swatch active" style="background-color: black; border-color: white;" onclick="selectColor(this)"></div>
+                            <div class="color-swatch" style="background-color: #2563eb;" onclick="selectColor(this)"></div>
+                            <div class="color-swatch" style="background-color: #9ca3af;" onclick="selectColor(this)"></div>
+                            <div class="color-swatch" style="background-color: #ec4899;" onclick="selectColor(this)"></div>
+                            <div class="color-swatch" style="background-color: white; border-color: #d1d5db;" onclick="selectColor(this)"></div>
+                        </div>
+                    </div>
+
+                    <!-- Size Selector -->
+                    <div class="mb-8">
+                        <label class="block text-sm uppercase tracking-wide mb-4">SIZE</label>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="size-button" onclick="selectSize(this)">XS</button>
+                            <button class="size-button" onclick="selectSize(this)">S</button>
+                            <button class="size-button" onclick="selectSize(this)">M</button>
+                            <button class="size-button" onclick="selectSize(this)">L</button>
+                            <button class="size-button" onclick="selectSize(this)">XL</button>
+                            <button class="size-button" onclick="selectSize(this)">XXL</button>
+                            <button class="size-button" onclick="selectSize(this)">XXXL</button>
+                        </div>
+                    </div>
+
+                    <!-- Product Description -->
+                    <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                        60% combed ringspun cotton/40% polyester jersey tee.
+                    </p>
+
+                    <!-- Add to Cart Button -->
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-full text-base font-medium flex items-center justify-center transition-colors">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        Add To Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products Section -->
+        <div class="mt-8">
+            <h2 class="text-2xl font-bold mb-4">Related Products</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <!-- Related product cards would go here -->
+                <div class="bg-white rounded-lg border border-gray-200 p-4 h-64">
+                    <div class="text-gray-400 text-center mt-20">Product 1</div>
+                </div>
+                <div class="bg-white rounded-lg border border-gray-200 p-4 h-64">
+                    <div class="text-gray-400 text-center mt-20">Product 2</div>
+                </div>
+                <div class="bg-white rounded-lg border border-gray-200 p-4 h-64">
+                    <div class="text-gray-400 text-center mt-20">Product 3</div>
+                </div>
+                <div class="bg-white rounded-lg border border-gray-200 p-4 h-64">
+                    <div class="text-gray-400 text-center mt-20">Product 4</div>
+                </div>
+                <div class="bg-white rounded-lg border border-gray-200 p-4 h-64">
+                    <div class="text-gray-400 text-center mt-20">Product 5</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function selectColor(element) {
+            document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function selectSize(element) {
+            document.querySelectorAll('.size-button').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function changeImage(src, element) {
+            document.getElementById('mainImage').src = src;
+            document.querySelectorAll('.thumbnail').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
